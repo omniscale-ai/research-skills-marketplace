@@ -1,10 +1,16 @@
-# anaderi-skills
+# Omniscale Research Skills
 
-Personal local Claude Code skill marketplace. A collection of reusable `/`-commands shared across projects.
+A collection of reusable Claude Code `/`-commands for research workflows.
 
 ## Setup
 
-Register the marketplace once per machine:
+**Without cloning** — register directly from GitHub:
+
+```bash
+/plugin marketplace add omniscale-ai/research-skills-marketplace
+```
+
+**From a local clone:**
 
 ```bash
 /plugin marketplace add ~/skill-marketplace
@@ -13,7 +19,7 @@ Register the marketplace once per machine:
 Install a skill in any project:
 
 ```bash
-/plugin install <skill-name>@anaderi-skills
+/plugin install <skill-name>@research-skills-marketplace
 ```
 
 ## Skills
