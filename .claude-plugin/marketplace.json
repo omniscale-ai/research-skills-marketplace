@@ -1,0 +1,111 @@
+{
+  "name": "anaderi-skills",
+  "owner": {
+    "name": "anaderi"
+  },
+  "metadata": {
+    "description": "Personal local skill marketplace",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "md-to-html",
+      "description": "Convert Markdown files to polished, self-contained HTML pages with distinctive styling via frontend-design plugin",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./md-to-html"
+      ]
+    },
+    {
+      "name": "create-marketplace-local",
+      "description": "Scaffold a vanilla local Claude Code skill marketplace folder with .claude-plugin/marketplace.json",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./create-marketplace-local"
+      ]
+    },
+    {
+      "name": "run-research",
+      "description": "Execute a research roadmap by spawning an agentic team (planner, engineer, tester, runner, analyst) that reads the roadmap, writes code, tests it, runs experiments, and produces reports",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./run-research"
+      ]
+    },
+    {
+      "name": "critique",
+      "description": "Formalist Devil's Advocate — find logical flaws, data leakage, circular reasoning, and fallacies in ideas, hypotheses, code, or papers",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./critique"
+      ]
+    },
+    {
+      "name": "summarize-paper",
+      "description": "Analyze scientific papers (from local files or URLs) and generate comprehensive, structured summaries ready for the knowledge vault",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./summarize-paper"
+      ]
+    },
+    {
+      "name": "discourse-read",
+      "description": "Read and summarize a Discourse forum topic thread for the current research project. Saves last-read watermark to CLAUDE.md.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./discourse-read"
+      ]
+    },
+    {
+      "name": "discourse-post",
+      "description": "Post a project description or phase status update to the project's Discourse forum topic. Compiles content from docs/roadmap.md, log.md, and docs/findings.md.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./discourse-post"
+      ]
+    },
+    {
+      "name": "setup-repo",
+      "description": "Scaffold or migrate a research project repository to comply with GUIDELINES-research-project.md — detects existing files, proposes mappings, merges CLAUDE.md, and optionally installs a pre-commit hook",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./setup-repo"
+      ]
+    },
+    {
+      "name": "nanobanana-image",
+      "description": "Generate or edit images using Google Gemini API via nanobanana",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./nanobanana-image"
+      ]
+    },
+    {
+      "name": "deep-research",
+      "description": "Run Google Deep Research on a topic and save the report to the vault",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./deep-research"
+      ]
+    },
+    {
+      "name": "research-map",
+      "description": "Generate or update a structured research map for a project with experiment graphs, findings, and narrative arc",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./research-map"
+      ]
+    }
+  ]
+}

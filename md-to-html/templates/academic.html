@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+{{KATEX}}
+<style>
+:root{
+  --bg:#faf8f4;--sf:#f0ece4;--el:#e8e2d6;--bd:#d4cdbf;--bs:#e0d9cc;
+  --tx:#2a2520;--t2:#4a4540;--tm:#8a8478;
+  --ac:#8b4513;--ad:rgba(139,69,19,.08);
+  --c:#b91c1c;--c-bg:rgba(185,28,28,.06);--c-br:rgba(185,28,28,.25);
+  --ma:#b45309;--ma-bg:rgba(180,83,9,.06);--ma-br:rgba(180,83,9,.25);
+  --mi:#1d4ed8;--mi-bg:rgba(29,78,216,.05);--mi-br:rgba(29,78,216,.2);
+  --no:#6b7280;--no-bg:rgba(107,114,128,.06);--no-br:rgba(107,114,128,.2);
+  --serif:'Crimson Pro',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+[data-theme="dark"]{
+  --bg:#1a1815;--sf:#242119;--el:#302b22;--bd:#4a4235;--bs:#3a342a;
+  --tx:#e8e2d6;--t2:#c4baa8;--tm:#8a7e6e;
+  --ac:#d4a06a;--ad:rgba(212,160,106,.1);
+  --c:#ff6b6b;--c-bg:rgba(255,107,107,.08);--c-br:rgba(255,107,107,.3);
+  --ma:#ffb84d;--ma-bg:rgba(255,184,77,.08);--ma-br:rgba(255,184,77,.3);
+  --mi:#64b5f6;--mi-bg:rgba(100,181,246,.08);--mi-br:rgba(100,181,246,.25);
+  --no:#90a4ae;--no-bg:rgba(144,164,174,.08);--no-br:rgba(144,164,174,.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);background:var(--bg);color:var(--tx);font-size:17px;line-height:1.8}
+
+.page{max-width:680px;margin:0 auto;padding:60px 24px 80px}
+
+/* Header */
+.page-header{margin-bottom:48px;text-align:center;border-bottom:1px solid var(--bd);padding-bottom:32px}
+.page-eyebrow{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:16px}
+.page-header h1{font-family:var(--serif);font-size:clamp(24px,4vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:16px}
+.page-meta{font-family:var(--sans);font-size:12px;color:var(--tm);display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.page-meta strong{font-weight:600;color:var(--t2)}
+.sep{width:3px;height:3px;border-radius:50%;background:var(--bd);display:inline-block;vertical-align:middle}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:12px}
+.tag{font-family:var(--sans);padding:2px 8px;border-radius:3px;font-size:10px;font-weight:500;background:var(--sf);color:var(--tm);border:1px solid var(--bd)}
+.pill{font-family:var(--sans);display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700;border:1px solid;margin:0 2px}
+.pill.c{color:var(--c);border-color:var(--c-br);background:var(--c-bg)}
+.pill.ma{color:var(--ma);border-color:var(--ma-br);background:var(--ma-bg)}
+.pill.mi{color:var(--mi);border-color:var(--mi-br);background:var(--mi-bg)}
+.pill.no{color:var(--no);border-color:var(--no-br);background:var(--no-bg)}
+
+/* Content */
+.body-content h1{font-size:clamp(24px,4vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0 0 24px;text-align:center}
+.body-content h2{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin:40px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--el)}
+.body-content h3{font-family:var(--sans);font-size:15px;font-weight:600;margin:28px 0 10px;color:var(--tx)}
+.body-content h4{font-family:var(--sans);font-size:13px;font-weight:600;margin:18px 0 8px;color:var(--t2)}
+.body-content p{margin:0 0 14px}
+.body-content strong{font-weight:700}
+.body-content em{font-style:italic}
+.body-content a{color:var(--ac);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.body-content code{font-family:var(--mono);font-size:14px;background:var(--sf);padding:1px 4px;border-radius:3px}
+.body-content pre{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:12px 0 16px}
+.body-content pre code{background:none;padding:0;font-size:13px;color:var(--t2)}
+.body-content blockquote{border-left:3px solid var(--ac);background:var(--ad);padding:14px 20px;margin:16px 0;border-radius:0 6px 6px 0;font-style:italic;color:var(--t2)}
+.body-content ul,.body-content ol{padding-left:22px;margin:8px 0 14px}
+.body-content li{margin:4px 0;font-size:16px}
+.body-content li::marker{color:var(--tm)}
+.body-content hr{border:none;text-align:center;margin:32px 0}
+.body-content hr::after{content:'⁂';color:var(--tm);font-size:18px}
+.body-content table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14px;font-family:var(--sans)}
+.body-content th{background:var(--sf);font-weight:600;text-align:left;padding:8px 10px;border:1px solid var(--bd);font-size:12px}
+.body-content td{padding:8px 10px;border:1px solid var(--bd);color:var(--t2)}
+
+/* Finding cards (JS-enhanced) */
+.finding-card{border-radius:8px;border:1px solid var(--bd);overflow:hidden;margin:12px 0}
+.finding-card.sev-critical{border-left:3px solid var(--c)}
+.finding-card.sev-major{border-left:3px solid var(--ma)}
+.finding-card.sev-minor{border-left:3px solid var(--mi)}
+.finding-card.sev-note{border-left:3px solid var(--no)}
+.finding-card .card-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--sf);cursor:pointer;user-select:none;font-family:var(--sans)}
+.finding-card .card-badge{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;border:1px solid;flex-shrink:0}
+.finding-card.sev-critical .card-badge{background:var(--c-bg);color:var(--c);border-color:var(--c-br)}
+.finding-card.sev-major .card-badge{background:var(--ma-bg);color:var(--ma);border-color:var(--ma-br)}
+.finding-card.sev-minor .card-badge{background:var(--mi-bg);color:var(--mi);border-color:var(--mi-br)}
+.finding-card.sev-note .card-badge{background:var(--no-bg);color:var(--no);border-color:var(--no-br)}
+.finding-card .card-id{font-family:var(--mono);font-size:11px;color:var(--tm);flex-shrink:0}
+.finding-card .card-title{font-size:13px;font-weight:600;flex:1;line-height:1.35}
+.finding-card .card-chev{color:var(--tm);font-size:11px;transition:transform .2s;flex-shrink:0}
+.finding-card.open .card-chev{transform:rotate(180deg)}
+.finding-card .card-body{display:none;padding:4px 14px 14px}
+.finding-card.open .card-body{display:block}
+.finding-card .field-row{display:grid;grid-template-columns:88px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--bs);font-family:var(--sans);font-size:13px}
+.finding-card .field-row:last-child{border-bottom:none}
+.finding-card .field-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tm);padding-top:2px}
+.finding-card .field-label.repair-label{color:var(--ac)}
+.finding-card .field-text{color:var(--t2);line-height:1.6}
+.finding-card .field-text.repair-text{color:var(--tx)}
+
+.exec-callout{background:var(--ad);border-left:3px solid var(--ac);border-radius:0 6px 6px 0;padding:18px 22px;margin:8px 0 16px;font-size:16px;line-height:1.8;color:var(--t2)}
+.footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--bd);font-family:var(--sans);font-size:11px;color:var(--tm);text-align:center}
+
+@media(max-width:640px){.page{padding:28px 16px 40px}.body-content h1{font-size:22px}.finding-card .field-row{grid-template-columns:1fr}}
+@media print{body{background:#fff;font-size:11pt}.finding-card .card-body{display:block!important}*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <div class="page-eyebrow">{{EYEBROW}}</div>
+    <h1>{{TITLE}}</h1>
+    <div class="page-meta">{{META_LINE}}</div>
+    <div class="page-meta">{{SOURCE_LINE}}</div>
+    <div class="tags">{{TAGS_HTML}} {{SEV_PILLS}}</div>
+  </header>
+  <div class="body-content">
+{{CONTENT}}
+  </div>
+  <div class="footer">Generated with /md-to-html · {{DATE}}</div>
+</div>
+
+<script>
+(function(){
+  /* Finding card enhancement — same logic as report template */
+  document.querySelectorAll('.body-content h3').forEach(h3=>{
+    const m=h3.textContent.match(/^(F-[A-Z]+\d+):\s*(.+)/);
+    if(!m)return;
+    const id=m[1],title=m[2];
+    let sev='note';
+    const sec=h3.closest('section')||h3.parentElement;
+    const sh=sec?sec.querySelector('h2'):null;
+    if(sh){const s=sh.textContent.toLowerCase();if(s.includes('critical'))sev='critical';else if(s.includes('major'))sev='major';else if(s.includes('minor'))sev='minor';}
+    const fields=[];let el=h3.nextElementSibling;
+    while(el&&el.tagName!=='H3'&&el.tagName!=='H2'&&el.tagName!=='H1'){
+      const txt=el.innerHTML||'';
+      const fm=txt.match(/^<strong>(\w+):<\/strong>\s*(.*)/s);
+      if(fm)fields.push({label:fm[1],html:fm[2]});
+      else if(txt.trim()&&fields.length)fields[fields.length-1].html+=' '+txt;
+      const next=el.nextElementSibling;el.remove();el=next;
+    }
+    const card=document.createElement('div');
+    card.className='finding-card sev-'+sev+(sev==='critical'?' open':'');
+    card.id=id.toLowerCase();
+    const sl=sev.charAt(0).toUpperCase()+sev.slice(1);
+    let bh='';
+    fields.forEach(f=>{const r=f.label.toLowerCase()==='repair';bh+='<div class="field-row"><span class="field-label'+(r?' repair-label':'')+'">'+f.label+'</span><div class="field-text'+(r?' repair-text':'')+'">'+f.html+'</div></div>';});
+    card.innerHTML='<div class="card-head" onclick="this.parentElement.classList.toggle(\'open\');this.querySelector(\'.card-chev\').textContent=this.parentElement.classList.contains(\'open\')?\'▲\':\'▼\'"><span class="card-badge">'+sl+'</span><span class="card-id">'+id+'</span><span class="card-title">'+title+'</span><span class="card-chev">'+(sev==='critical'?'▲':'▼')+'</span></div><div class="card-body">'+bh+'</div>';
+    h3.replaceWith(card);
+  });
+  /* Executive summary callout */
+  document.querySelectorAll('.body-content h2').forEach(h2=>{
+    if(h2.textContent.toLowerCase().includes('executive summary')){
+      let el=h2.nextElementSibling;const ps=[];
+      while(el&&el.tagName!=='H2'&&el.tagName!=='H1'&&!el.classList.contains('finding-card')){if(el.tagName==='P')ps.push(el);el=el.nextElementSibling;}
+      if(ps.length){const c=document.createElement('div');c.className='exec-callout';ps[0].before(c);ps.forEach(p=>c.appendChild(p));}
+    }
+  });
+})();
+</script>
+</body>
+</html>
