@@ -1,6 +1,6 @@
 # skill-marketplace
 
-Personal local Claude Code skill marketplace (`anaderi-skills`). A collection of reusable skills shared across projects.
+Omniscale Research Skills — a local Claude Code skill marketplace. A collection of reusable skills shared across projects.
 
 ## Registration
 
@@ -11,7 +11,7 @@ Add to Claude Code once (per machine):
 
 Install a skill in any project:
 ```
-/plugin install <skill-name>@anaderi-skills
+/plugin install <skill-name>@omniscale-research-skills
 ```
 
 ## Current Skills
@@ -60,8 +60,16 @@ skill-marketplace/
 
 3. **Reload** (if marketplace is already registered):
    ```
-   /plugin marketplace update anaderi-skills
+   /plugin marketplace update omniscale-research-skills
    ```
+
+## Discourse
+
+- **Topic URL**: https://forum.omniscale.space/t/omniscale-research-skills-shared-claude-code-skill-marketplace/30
+- **Base URL**: https://forum.omniscale.space
+- **Topic ID**: 30
+- **Last read post**: 0
+- **Last posted**: 2026-04-18 (description)
 
 ## Conventions
 

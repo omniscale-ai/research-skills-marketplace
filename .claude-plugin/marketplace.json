@@ -1,10 +1,10 @@
 {
-  "name": "research-skills-marketplace",
+  "name": "omniscale-research-skills",
   "owner": {
-    "name": "anaderi"
+    "name": "Omniscale"
   },
   "metadata": {
-    "description": "Personal local skill marketplace",
+    "description": "Omniscale Research Skills marketplace",
     "version": "1.0.0"
   },
   "plugins": [
