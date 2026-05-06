@@ -38,10 +38,10 @@
     {
       "name": "critique",
       "description": "Formalist Devil's Advocate — find logical flaws, data leakage, circular reasoning, and fallacies in ideas, hypotheses, code, or papers",
-      "source": "./",
+      "source": "./critique",
       "strict": false,
       "skills": [
-        "./critique"
+        "./"
       ]
     },
     {

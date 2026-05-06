@@ -26,8 +26,8 @@ Profiles are pre-bundled combinations of check groups:
 | Profile | Groups Included | Use Case | Time |
 |---------|----------------|----------|------|
 | `scan` | deterministic | Fast sweep for code bugs, patterns, Benford, claims | 1-2 min |
-| `review` | deterministic, logic, methodology, rhetoric | Paper/proposal review (no code) | 5-8 min |
-| `audit` | deterministic, logic, methodology, code-review, novelty, rhetoric | Pre-submission deep dive | 15-20 min |
+| `review` | deterministic, logic, methodology, rhetoric, formal | Paper/proposal review (no code) | 7-10 min |
+| `audit` | deterministic, logic, methodology, code-review, novelty, rhetoric, formal | Pre-submission deep dive | 18-25 min |
 | `code` | deterministic, code-review, methodology | Code-focused review (no rhetoric/logic) | 5-8 min |
 
 ## Check Groups
@@ -40,6 +40,7 @@ Profiles are pre-bundled combinations of check groups:
 | `code-review` | Full codebase read, AI code review, cross-experiment lineage analysis | mcp__pal__codereview + manual | critique-code (Sonnet) |
 | `novelty` | arXiv prior art search, Zotero citation verification | mcp__arxiv + mcp__zotero | critique-science (Sonnet, extended) |
 | `rhetoric` | Hollow claims, claim escalation, number provenance, framing analysis | mcp__pal__chat | critique-rhetoric (Sonnet) |
+| `formal` | Proof correctness, notation/symbol consistency, algorithm pseudocode, figure–text agreement, bibliography hygiene, checklist consistency | mcp__pal__thinkdeep (3-stage) | critique-formal (Opus) |
 
 ## Usage Examples
 
@@ -111,14 +112,20 @@ If `--profile=` was specified, use that. If `--checks=` was specified without a 
 **Expand profile to groups:**
 
 - `scan` → `[deterministic]`
-- `review` → `[deterministic, logic, methodology, rhetoric]`
-- `audit` → `[deterministic, logic, methodology, code-review, novelty, rhetoric]`
+- `review` → `[deterministic, logic, methodology, rhetoric, formal]`
+- `audit` → `[deterministic, logic, methodology, code-review, novelty, rhetoric, formal]`
 - `code` → `[deterministic, code-review, methodology]`
 
 **Apply `--checks=` overrides:**
 
-- If `--checks=+novelty,+code-review`: add those groups to the profile's groups
-- If `--checks=deterministic,logic`: use exactly those groups (ignoring profile)
+- If `--checks=+novelty,+code-review`: *add* those groups to the profile's groups
+- If `--checks=no-formal,no-novelty`: *remove* those groups from the profile's groups
+- If `--checks=+novelty,no-rhetoric`: combine — add `novelty`, remove `rhetoric`
+- If `--checks=deterministic,logic` (no `+`/`no-` prefix on any token): use *exactly* those groups, ignoring the profile
+
+**Validation:** A single `--checks=` argument must use either prefixed (`+group` / `no-group`) tokens for profile-relative overrides, or unprefixed tokens for an exact set — not both. If mixed, error with: "Use either `groupA,groupB` for an exact set, or `+groupA,no-groupB` for profile-relative overrides — not both."
+
+No group name may begin with `+` or `no-` (none currently do).
 
 **Display to user:**
 ```
@@ -192,8 +199,9 @@ Only spawn subagents for AI groups that are enabled. The `deterministic` group h
 | `novelty` alone | `critique-science` (Sonnet) | Skip methodology checks; set `novelty_only: true` |
 | `code-review` | `critique-code` (Sonnet) | Pass code file list with priorities from context.md |
 | `rhetoric` | `critique-rhetoric` (Sonnet) | Pass deterministic results via context.md |
+| `formal` | `critique-formal` (Opus) | Pass deterministic results and prior findings via context.md |
 
-**Spawn order:** logic → methodology/novelty → code-review → rhetoric (skip groups not enabled)
+**Spawn order:** logic → methodology/novelty → formal → code-review → rhetoric (skip groups not enabled). Formal runs after methodology so it can read `findings-methodology.md` for context (e.g., a flagged proof step) without re-flagging the same issue from a different angle.
 
 **For each enabled AI group, spawn:**
 
@@ -242,6 +250,7 @@ Agent(critique-{agent}):
    - Science/methodology findings: F-S1, F-S2, ...
    - Code findings: F-C1, F-C2, ...
    - Rhetoric findings: F-R1, F-R2, ...
+   - Formal findings: F-F1, F-F2, ...
    - Deterministic findings: F-D1, F-D2, ... (if no AI tier claimed them)
 
 5. **Sort by severity:** CRITICAL → MAJOR → MINOR → NOTE
