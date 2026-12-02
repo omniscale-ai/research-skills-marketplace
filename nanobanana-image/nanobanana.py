@@ -68,8 +68,8 @@ def main():
     parser.add_argument(
         "--model",
         type=str,
-        default="gemini-3.1-flash-image-preview",
-        help="Model to use for image generation (default: gemini-3.1-flash-image-preview)",
+        default="gemini-3.1-flash-image",
+        help="Model to use for image generation (default: gemini-3.1-flash-image)",
     )
     parser.add_argument(
         "--resolution",
